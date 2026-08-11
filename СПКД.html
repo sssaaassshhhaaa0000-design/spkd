@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СПКД — Каркасные дома под ключ в Череповце и Вологодской области</title>
+<meta name="description" content="Строительство и проектирование каркасных домов. Фиксированная смета, срок от 20 рабочих дней, собственное производство пиломатериала. Череповец, Победы 14.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { ink:'#141713', paper:'#F7F6F2', line:'#E4E1D8', wood:'#B4652A', woodd:'#8A4B1F' },
+    fontFamily: {
+      head:['Montserrat','sans-serif'],
+      body:['Inter','system-ui','sans-serif'],
+      serif:['"Playfair Display"','serif']
+    },
+    boxShadow: { hard:'6px 6px 0 0 #141713', hardsm:'4px 4px 0 0 #141713' }
+  }}
+}
+</script>
+<style>
+  html{scroll-padding-top:96px;font-size:17px}
+  body{font-family:Inter,system-ui,sans-serif;background:#F7F6F2;color:#141713;line-height:1.6}
+  ::selection{background:#B4652A;color:#fff}
+  .marquee{overflow:hidden}
+  .marquee-track{display:flex;width:max-content;animation:mq 26s linear infinite}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .rv.on{opacity:1;transform:none}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:#141713;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;background:#141713;border:5px solid #F7F6F2;box-shadow:0 0 0 2px #141713;cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;background:#141713;border:4px solid #F7F6F2;box-shadow:0 0 0 2px #141713;cursor:pointer;border-radius:0}
+  input[type=radio],input[type=checkbox]{accent-color:#141713;width:20px;height:20px;flex-shrink:0}
+  .faq-a{height:0;overflow:hidden;transition:height .4s ease}
+  .faq.open .faq-ic{transform:rotate(45deg)}
+  .faq-ic{transition:transform .3s}
+  .btn-push{transition:transform .15s,box-shadow .15s}
+  .btn-push:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 0 #141713}
+  .btn-push:active{transform:translate(0,0);box-shadow:4px 4px 0 0 #141713}
+  #toast{transition:opacity .3s,transform .3s}
+  .no-scroll{overflow:hidden}
+  img{background:#E4E1D8}
+</style>
+</head>
+<body class="antialiased overflow-x-clip">
+
+<!-- ═══════════ SVG-ИКОНКИ ═══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-vk" viewBox="0 0 24 24"><path fill="currentColor" d="M13.16 18.99c.61 0 .86-.4.85-.91-.03-1.92.52-2.96 2-1.52 1.65 1.6 2.01 2.43 2.98 2.43h2.42c.61 0 .92-.3.92-.69 0-.68-1.13-1.97-2-2.9-1.25-1.32-1.78-1.55-.45-3.25 1.64-2.1 3.46-4.54 1.85-4.54h-3.03c-.61 0-.91.3-1.13.91-.6 1.61-1.85 3.66-2.46 3.66-.61 0-.86-.61-.61-2.13.3-1.98.61-3.05-1.14-3.05H11.6c-.6 0-.91.3-.91.69 0 .69.91 1.15.91 3.05 0 1.52-.3 2.13-.85 2.13-1.52 0-3.04-2.74-3.65-4.54-.16-.46-.46-.69-1.07-.69H3.05c-.61 0-.92.3-.92.69 0 .68 1.83 4.54 4.27 7.28 2.29 2.6 4.88 3.38 6.76 3.38z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20M4 18v-3a8 8 0 0 1 5-7.4M20 18v-3a8 8 0 0 0-5-7.4M10 5a2 2 0 0 1 4 0v6h-4z"/></g></symbol>
+  <symbol id="i-saw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4-7 7"/><path d="M3 17l4 4 7-7M3 17l-1 5 5-1"/></g></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-ribbon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16"/><path d="m2 7 10 6L22 7"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.3l7.1-.7z"/></symbol>
+</svg>
+
+<!-- ═══════════ 1. ШАПКА ═══════════ -->
+<header id="hdr" class="fixed top-0 inset-x-0 z-40 bg-paper/95 backdrop-blur border-b-2 border-ink">
+  <div class="max-w-7xl mx-auto px-3 md:px-4 h-16 md:h-20 flex items-center justify-between gap-2 md:gap-4">
+    <a href="#" class="flex items-center gap-2 md:gap-3 shrink-0">
+      <svg viewBox="0 0 100 100" class="w-10 h-10 md:w-12 md:h-12" aria-label="СПКД">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#141713" stroke-width="5"/>
+        <path d="M26 55 L45 36 L64 55" fill="none" stroke="#141713" stroke-width="7"/>
+        <path d="M52 42 L60 34 L74 48" fill="none" stroke="#141713" stroke-width="7"/>
+        <rect x="41" y="47" width="8" height="8" fill="#141713"/>
+        <text x="50" y="80" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="26" fill="#141713">СПКД</text>
+      </svg>
+      <span class="hidden sm:block leading-tight">
+        <span class="font-serif font-black text-xl tracking-wide">СПКД</span><br>
+        <span class="text-[11px] font-head font-bold uppercase tracking-[0.14em] text-ink/60">каркасные дома · череповец</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-6 font-head font-bold uppercase text-[12px] tracking-wide">
+      <a href="#catalog" class="hover:text-wood">Проекты</a>
+      <a href="#why" class="hover:text-wood">Почему мы</a>
+      <a href="#steps" class="hover:text-wood">Этапы</a>
+      <a href="#calc" class="hover:text-wood">Калькулятор</a>
+      <a href="#faq" class="hover:text-wood">FAQ</a>
+      <a href="#reviews" class="hover:text-wood">Отзывы</a>
+      <a href="#contacts" class="hover:text-wood">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-2 md:gap-3">
+      <a href="tel:+79963092500" class="hidden md:flex items-center gap-2 font-head font-extrabold text-[15px]">
+        <svg class="w-4 h-4 text-wood"><use href="#i-phone"/></svg>+7 996 309-25-00
+      </a>
+      <a href="https://vk.ru/spkd35" target="_blank" rel="noopener" class="btn-push flex items-center gap-2 bg-ink text-paper px-3 md:px-4 py-2.5 font-head font-bold uppercase text-[12px] tracking-wide border-2 border-ink shadow-hardsm" aria-label="Вступить в группу ВКонтакте">
+        <svg class="w-4 h-4"><use href="#i-vk"/></svg><span class="hidden min-[420px]:inline">Мы в ВК</span>
+      </a>
+      <button id="burger" class="lg:hidden p-2 border-2 border-ink bg-white shadow-hardsm" aria-label="Меню">
+        <svg class="w-6 h-6"><use href="#i-burger"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mnav" class="hidden lg:hidden border-t-2 border-ink bg-paper px-4 py-4">
+    <nav class="grid gap-3.5 font-head font-bold uppercase text-[15px] tracking-wide">
+      <a href="#catalog" class="mnav-l">Проекты</a><a href="#why" class="mnav-l">Почему мы</a>
+      <a href="#steps" class="mnav-l">Этапы</a><a href="#calc" class="mnav-l">Калькулятор</a>
+      <a href="#faq" class="mnav-l">FAQ</a><a href="#reviews" class="mnav-l">Отзывы</a><a href="#contacts" class="mnav-l">Контакты</a>
+      <a href="tel:+79963092500" class="flex items-center gap-2 text-woodd"><svg class="w-4 h-4"><use href="#i-phone"/></svg>+7 996 309-25-00</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════ 2. HERO ═══════════ -->
+<section class="pt-24 md:pt-36 pb-16 md:pb-20">
+  <div class="max-w-7xl mx-auto px-3 md:px-4 grid lg:grid-cols-2 gap-8 md:gap-10 items-center">
+    <div class="rv on">
+      <p class="inline-flex items-center gap-2 border-2 border-ink bg-white px-3 py-1.5 font-head font-bold uppercase text-[11px] tracking-[0.14em] mb-5">
+        <span class="w-2 h-2 bg-wood"></span>СК СПКД · Череповец · Вологодская область
+      </p>
+      <h1 class="font-head font-black uppercase text-[clamp(1.75rem,7vw,3.75rem)] leading-[1.08] tracking-tight">
+        Дом для семьи за 3 месяца — по цене квартиры
+      </h1>
+      <p class="mt-5 text-base md:text-lg text-ink/80 max-w-xl leading-relaxed">
+        Каркасные дома для постоянного проживания с фиксированной сметой в договоре.
+        Собственное производство пиломатериала. Ипотека от 6%. Проект — в подарок.
+      </p>
+      <div class="mt-7 flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <a href="#catalog" class="btn-push inline-flex items-center justify-center gap-3 bg-ink text-paper px-7 py-4 font-head font-extrabold uppercase text-sm tracking-wide border-2 border-ink shadow-hard">
+          Выбрать проект <svg class="w-4 h-4"><use href="#i-arrow"/></svg>
+        </a>
+        <a href="#calc" class="btn-push inline-flex items-center justify-center gap-3 bg-white text-ink px-7 py-4 font-head font-extrabold uppercase text-sm tracking-wide border-2 border-ink shadow-hard">
+          Рассчитать смету
+        </a>
+      </div>
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="border-2 border-ink bg-white p-3"><p class="font-serif font-black text-2xl md:text-3xl">40+</p><p class="text-[11px] md:text-xs font-head font-bold uppercase tracking-wide text-ink/70">домов построено</p></div>
+        <div class="border-2 border-ink bg-white p-3"><p class="font-serif font-black text-2xl md:text-3xl">20</p><p class="text-[11px] md:text-xs font-head font-bold uppercase tracking-wide text-ink/70">раб. дней — мин. срок</p></div>
+        <div class="border-2 border-ink bg-white p-3"><p class="font-serif font-black text-2xl md:text-3xl">0 ₽</p><p class="text-[11px] md:text-xs font-head font-bold uppercase tracking-wide text-ink/70">смета не вырастет</p></div>
+        <div class="border-2 border-ink bg-white p-3"><p class="font-serif font-black text-2xl md:text-3xl">6%</p><p class="text-[11px] md:text-xs font-head font-bold uppercase tracking-wide text-ink/70">семейная ипотека</p></div>
+      </div>
+    </div>
+    <div class="rv on relative">
+      <div class="border-2 border-ink shadow-hard bg-line">
+        <img src="https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/2894d16a7-a075-41fb-9e45-5eb9d63c4c042043.png"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80'"
+             alt="Каркасный дом СПКД — чёрная скандинавская доска" class="w-full h-72 sm:h-96 md:h-[520px] object-cover">
+      </div>
+      <div class="mt-4 md:mt-0 md:absolute md:-bottom-6 md:left-6 bg-ink text-paper px-5 py-4 border-2 border-ink md:shadow-hardsm max-w-full md:max-w-[260px]">
+        <p class="font-head font-bold uppercase text-[11px] tracking-widest text-wood">Объект сдан</p>
+        <p class="text-sm font-semibold mt-1 leading-snug">Дом 74 м² «под ключ» с коммуникациями — 20 рабочих дней</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 3. БЕГУЩАЯ СТРОКА ═══════════ -->
+<div class="marquee bg-ink text-paper border-y-2 border-ink py-3" aria-hidden="true">
+  <div class="marquee-track font-head font-extrabold uppercase tracking-[0.16em] text-xs md:text-sm">
+    <div class="flex shrink-0">
+      <span class="px-5 flex items-center gap-5">Фиксированная смета <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg> Срок от 20 рабочих дней <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg> Собственное производство пиломатериала <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg> Работаем по договору и СНиП <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg> Проект в подарок <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg> Ипотека от 6% <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg></span>
+    </div>
+    <div class="flex shrink-0">
+      <span class="px-5 flex items-center gap-5">Фиксированная смета <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg> Срок от 20 рабочих дней <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg> Собственное производство пиломатериала <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg> Работаем по договору и СНиП <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg> Проект в подарок <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg> Ипотека от 6% <svg class="w-3.5 h-3.5 text-wood"><use href="#i-star"/></svg></span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 4. ПОЧЕМУ МЫ ═══════════ -->
+<section id="why" class="py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-3 md:px-4">
+    <h2 class="rv font-head font-black uppercase text-2xl md:text-4xl tracking-tight mb-3">Стройка без страха</h2>
+    <p class="rv text-ink/70 mb-8 md:mb-10 max-w-2xl leading-relaxed">Мы знаем главные опасения заказчиков — и закрываем каждое из них договором, а не словами.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      <div class="rv border-2 border-ink bg-white p-6 btn-push shadow-hardsm"><svg class="w-8 h-8 mb-4 text-wood"><use href="#i-lock"/></svg><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mb-2">Цена зафиксирована</h3><p class="text-[15px] text-ink/80 leading-relaxed">Смета приложена к договору и не меняется в процессе. Подорожал лес — это наша проблема, не ваша.</p></div>
+      <div class="rv border-2 border-ink bg-white p-6 btn-push shadow-hardsm"><svg class="w-8 h-8 mb-4 text-wood"><use href="#i-helmet"/></svg><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mb-2">Свои бригады</h3><p class="text-[15px] text-ink/80 leading-relaxed">Штатные строители, а не случайные субподрядчики. Более 40 сданных объектов в Череповце и области.</p></div>
+      <div class="rv border-2 border-ink bg-white p-6 btn-push shadow-hardsm"><svg class="w-8 h-8 mb-4 text-wood"><use href="#i-saw"/></svg><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mb-2">Своё производство</h3><p class="text-[15px] text-ink/80 leading-relaxed">Пиломатериал полного цикла камерной сушки. Без агентских наценок и «рыночных» сюрпризов по качеству.</p></div>
+      <div class="rv border-2 border-ink bg-white p-6 btn-push shadow-hardsm"><svg class="w-8 h-8 mb-4 text-wood"><use href="#i-percent"/></svg><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mb-2">Ипотека от 6%</h3><p class="text-[15px] text-ink/80 leading-relaxed">Помогаем одобрить семейную ипотеку и рассрочку. Платёж за дом часто ниже аренды квартиры.</p></div>
+      <div class="rv border-2 border-ink bg-white p-6 btn-push shadow-hardsm"><svg class="w-8 h-8 mb-4 text-wood"><use href="#i-shield"/></svg><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mb-2">Строим по СНиП</h3><p class="text-[15px] text-ink/80 leading-relaxed">Тепловизионное обследование перед сдачей: вы видите, что дом держит тепло, а не верите на слово.</p></div>
+      <div class="rv border-2 border-ink bg-white p-6 btn-push shadow-hardsm"><svg class="w-8 h-8 mb-4 text-wood"><use href="#i-ribbon"/></svg><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mb-2">Гарантия 5 лет</h3><p class="text-[15px] text-ink/80 leading-relaxed">Гарантийные обязательства прописаны в договоре. Офис на Проспекте Победы, 14 — мы всегда на месте.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 5. ЭТАПЫ ═══════════ -->
+<section id="steps" class="py-16 md:py-20 bg-ink text-paper border-y-2 border-ink">
+  <div class="max-w-7xl mx-auto px-3 md:px-4">
+    <h2 class="rv font-head font-black uppercase text-2xl md:text-4xl tracking-tight mb-3">Понятный план по шагам</h2>
+    <p class="rv text-paper/70 mb-10 md:mb-12 max-w-2xl leading-relaxed">Хаоса не будет: у каждого этапа есть срок и результат, который можно проверить.</p>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      <div class="rv border-2 border-paper/30 p-6 hover:border-wood transition-colors"><p class="font-serif font-black text-4xl text-wood">01</p><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mt-3 mb-2">Заявка и консультация</h3><p class="text-[15px] text-paper/80 leading-relaxed">Отвечаем в ВК или по телефону, считаем предварительный бюджет.</p><p class="mt-4 inline-flex items-center gap-2 text-[11px] font-head font-bold uppercase tracking-widest text-wood"><svg class="w-4 h-4"><use href="#i-clock"/></svg>1 день</p></div>
+      <div class="rv border-2 border-paper/30 p-6 hover:border-wood transition-colors"><p class="font-serif font-black text-4xl text-wood">02</p><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mt-3 mb-2">Встреча и участок</h3><p class="text-[15px] text-paper/80 leading-relaxed">В офисе на Победы, 14 или на вашем участке. Осматриваем подъезд и грунт.</p><p class="mt-4 inline-flex items-center gap-2 text-[11px] font-head font-bold uppercase tracking-widest text-wood"><svg class="w-4 h-4"><use href="#i-clock"/></svg>2–3 дня</p></div>
+      <div class="rv border-2 border-paper/30 p-6 hover:border-wood transition-colors"><p class="font-serif font-black text-4xl text-wood">03</p><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mt-3 mb-2">Проект и смета</h3><p class="text-[15px] text-paper/80 leading-relaxed">Готовый проект Scandi или индивидуальный. При заказе дома проект — в подарок.</p><p class="mt-4 inline-flex items-center gap-2 text-[11px] font-head font-bold uppercase tracking-widest text-wood"><svg class="w-4 h-4"><use href="#i-clock"/></svg>1–2 недели</p></div>
+      <div class="rv border-2 border-paper/30 p-6 hover:border-wood transition-colors"><p class="font-serif font-black text-4xl text-wood">04</p><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mt-3 mb-2">Договор и фундамент</h3><p class="text-[15px] text-paper/80 leading-relaxed">Фиксируем смету. Монтируем сваи (винтовые или ЖБ 15×30) с обвязкой.</p><p class="mt-4 inline-flex items-center gap-2 text-[11px] font-head font-bold uppercase tracking-widest text-wood"><svg class="w-4 h-4"><use href="#i-clock"/></svg>1–2 недели</p></div>
+      <div class="rv border-2 border-paper/30 p-6 hover:border-wood transition-colors"><p class="font-serif font-black text-4xl text-wood">05</p><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mt-3 mb-2">Каркас и кровля</h3><p class="text-[15px] text-paper/80 leading-relaxed">Силовой каркас, утепление 200 мм, ветрозащита, кровля. Фотоотчёт в ВК на каждом шаге.</p><p class="mt-4 inline-flex items-center gap-2 text-[11px] font-head font-bold uppercase tracking-widest text-wood"><svg class="w-4 h-4"><use href="#i-clock"/></svg>3–4 недели</p></div>
+      <div class="rv border-2 border-paper/30 p-6 hover:border-wood transition-colors"><p class="font-serif font-black text-4xl text-wood">06</p><h3 class="font-head font-extrabold uppercase text-[15px] tracking-wide mt-3 mb-2">Отделка и сдача</h3><p class="text-[15px] text-paper/80 leading-relaxed">Чистовая отделка, коммуникации, тепловизионный контроль и передача ключей.</p><p class="mt-4 inline-flex items-center gap-2 text-[11px] font-head font-bold uppercase tracking-widest text-wood"><svg class="w-4 h-4"><use href="#i-clock"/></svg>итого до 3 месяцев</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 6. FAQ (аккордеон) ═══════════ -->
+<section id="faq" class="py-16 md:py-20">
+  <div class="max-w-4xl mx-auto px-3 md:px-4">
+    <h2 class="rv font-head font-black uppercase text-2xl md:text-4xl tracking-tight mb-8 md:mb-10">Вопросы, которые вы боялись задать</h2>
+    <div class="space-y-3 md:space-y-4">
+      <div class="rv faq border-2 border-ink bg-white shadow-hardsm">
+        <button class="faq-q w-full flex items-center justify-between gap-4 p-5 text-left font-head font-extrabold uppercase text-[14px] md:text-[15px] tracking-wide" aria-expanded="false">Каркасный дом — холодный? Это же «дача»?<svg class="faq-ic w-5 h-5 shrink-0 text-wood"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p class="px-5 pb-5 text-[15px] text-ink/80 leading-relaxed">Нет. Утепление 200 мм базальтовой плитой — это норма для ПМЖ в нашем климате. Перед сдачей делаем тепловизионное обследование: вы сами видите на экране, что тепло не уходит. Зимой такой дом прогревается за пару часов и держит температуру сутки.</p></div>
+      </div>
+      <div class="rv faq border-2 border-ink bg-white shadow-hardsm">
+        <button class="faq-q w-full flex items-center justify-between gap-4 p-5 text-left font-head font-extrabold uppercase text-[14px] md:text-[15px] tracking-wide" aria-expanded="false">А если в процессе смета вырастет?<svg class="faq-ic w-5 h-5 shrink-0 text-wood"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p class="px-5 pb-5 text-[15px] text-ink/80 leading-relaxed">Не вырастет: смета — приложение к договору. Цена фиксируется в момент подписания. Все риски удорожания материалов мы берём на себя.</p></div>
+      </div>
+      <div class="rv faq border-2 border-ink bg-white shadow-hardsm">
+        <button class="faq-q w-full flex items-center justify-between gap-4 p-5 text-left font-head font-extrabold uppercase text-[14px] md:text-[15px] tracking-wide" aria-expanded="false">Вы не исчезнете с авансом?<svg class="faq-ic w-5 h-5 shrink-0 text-wood"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p class="px-5 pb-5 text-[15px] text-ink/80 leading-relaxed">У нас постоянный офис в Череповце (Проспект Победы, 14, каб. 32/7), публичный директор и 40+ сданных домов с отзывами в ВК. Оплата идёт по этапам по факту выполненных работ — больших авансов мы не просим.</p></div>
+      </div>
+      <div class="rv faq border-2 border-ink bg-white shadow-hardsm">
+        <button class="faq-q w-full flex items-center justify-between gap-4 p-5 text-left font-head font-extrabold uppercase text-[14px] md:text-[15px] tracking-wide" aria-expanded="false">Одобрят ли ипотеку на каркасный дом?<svg class="faq-ic w-5 h-5 shrink-0 text-wood"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p class="px-5 pb-5 text-[15px] text-ink/80 leading-relaxed">Да, работаем с банками-партнёрами, семейная ипотека от 6%. Готовим пакет документов по дому под требования банка — большинство наших клиентов строят именно в ипотеку.</p></div>
+      </div>
+      <div class="rv faq border-2 border-ink bg-white shadow-hardsm">
+        <button class="faq-q w-full flex items-center justify-between gap-4 p-5 text-left font-head font-extrabold uppercase text-[14px] md:text-[15px] tracking-wide" aria-expanded="false">Можно ли строить зимой?<svg class="faq-ic w-5 h-5 shrink-0 text-wood"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p class="px-5 pb-5 text-[15px] text-ink/80 leading-relaxed">Можно и нужно: свайный фундамент не зависит от сезона, а сухой каркас камерной сушки зимой даже лучше — древесина не набирает влагу. Зимой бригады свободнее, а сроки короче.</p></div>
+      </div>
+      <div class="rv faq border-2 border-ink bg-white shadow-hardsm">
+        <button class="faq-q w-full flex items-center justify-between gap-4 p-5 text-left font-head font-extrabold uppercase text-[14px] md:text-[15px] tracking-wide" aria-expanded="false">Что входит в цену «под ключ»?<svg class="faq-ic w-5 h-5 shrink-0 text-wood"><use href="#i-plus"/></svg></button>
+        <div class="faq-a"><p class="px-5 pb-5 text-[15px] text-ink/80 leading-relaxed">Фундамент, силовой каркас, утепление, кровля, фасад (скандинавская доска), чистовая отделка, окна, двери, электрика и сантехника. Заезжаете с мебелью — и живёте.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 7. КАТАЛОГ ═══════════ -->
+<section id="catalog" class="py-16 md:py-20 bg-white border-y-2 border-ink">
+  <div class="max-w-7xl mx-auto px-3 md:px-4">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-10">
+      <div><h2 class="rv font-head font-black uppercase text-2xl md:text-4xl tracking-tight">Проекты Scandi</h2>
+      <p class="rv text-ink/70 mt-2 leading-relaxed">Дома, которые мы реально строим. Внутри — фото и планировки.</p></div>
+      <a href="https://vk.ru/spkd35" target="_blank" rel="noopener" class="rv inline-flex items-center gap-2 font-head font-bold uppercase text-xs tracking-widest text-woodd hover:text-wood">Все работы в ВК <svg class="w-4 h-4"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div id="cards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
+  </div>
+</section>
+
+<!-- Модалка проекта -->
+<div id="modal" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-ink/80" id="mback"></div>
+  <div class="absolute inset-0 overflow-y-auto p-2 sm:p-4 md:p-8 pointer-events-none">
+    <div class="max-w-4xl mx-auto bg-paper border-2 border-ink shadow-hard pointer-events-auto">
+      <div class="flex items-center justify-between border-b-2 border-ink p-3 md:p-4">
+        <h3 id="mTitle" class="font-head font-black uppercase text-lg md:text-xl tracking-tight"></h3>
+        <button id="mclose" class="p-2 border-2 border-ink bg-white shadow-hardsm" aria-label="Закрыть"><svg class="w-5 h-5"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="grid md:grid-cols-2">
+        <div class="border-b-2 md:border-b-0 md:border-r-2 border-ink">
+          <img id="mImg" src="" alt="" class="w-full h-56 sm:h-72 md:h-80 object-cover">
+          <div class="flex divide-x-2 divide-ink border-t-2 border-ink">
+            <button id="tabExt" class="flex-1 py-2.5 font-head font-bold uppercase text-xs tracking-widest bg-ink text-paper">Снаружи</button>
+            <button id="tabInt" class="flex-1 py-2.5 font-head font-bold uppercase text-xs tracking-widest bg-white">Внутри</button>
+          </div>
+        </div>
+        <div class="p-4 md:p-5">
+          <p id="mMeta" class="text-[15px] text-ink/70 font-semibold mb-3"></p>
+          <div id="mPlan" class="border-2 border-ink bg-white p-2 md:p-3 mb-4"></div>
+          <p id="mPrice" class="font-serif font-black text-2xl mb-4"></p>
+          <div class="grid gap-3">
+            <button class="m-calc btn-push bg-ink text-paper px-5 py-3.5 font-head font-extrabold uppercase text-xs tracking-widest border-2 border-ink shadow-hardsm">Рассчитать в калькуляторе</button>
+            <a href="https://vk.ru/spkd35" target="_blank" rel="noopener" class="btn-push flex items-center justify-center gap-2 bg-white px-5 py-3.5 font-head font-extrabold uppercase text-xs tracking-widest border-2 border-ink shadow-hardsm"><svg class="w-4 h-4 text-wood"><use href="#i-vk"/></svg>Обсудить проект в ВК</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 8. КАЛЬКУЛЯТОР ═══════════ -->
+<section id="calc" class="py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-3 md:px-4">
+    <h2 class="rv font-head font-black uppercase text-2xl md:text-4xl tracking-tight mb-3">Калькулятор стоимости</h2>
+    <p class="rv text-ink/70 mb-8 md:mb-10 max-w-2xl leading-relaxed">Соберите свой дом за минуту. Результат можно скачать брендированным PDF, скопировать или отправить нам в ВК одним кликом.</p>
+    <div class="grid lg:grid-cols-5 gap-6 md:gap-8">
+      <div class="lg:col-span-3 space-y-5 md:space-y-6 rv">
+        <div class="border-2 border-ink bg-white p-5 md:p-6 shadow-hardsm">
+          <div class="flex justify-between items-baseline mb-4 gap-2">
+            <label for="area" class="font-head font-extrabold uppercase text-[15px] tracking-wide">Площадь дома</label>
+            <span class="font-serif font-black text-2xl whitespace-nowrap"><span id="areaVal">80</span> м²</span>
+          </div>
+          <input type="range" id="area" min="30" max="140" step="1" value="80">
+          <div class="flex justify-between text-xs font-head font-bold text-ink/60 mt-2"><span>30 м²</span><span>140 м²</span></div>
+        </div>
+        <div class="border-2 border-ink bg-white p-5 md:p-6 shadow-hardsm">
+          <p class="font-head font-extrabold uppercase text-[15px] tracking-wide mb-4">Этажность</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="radio" name="floors" value="1" checked><span class="font-semibold text-[15px]">Один этаж</span></label>
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="radio" name="floors" value="1.12"><span class="font-semibold text-[15px]">С мансардой / 2 эт. (+12%)</span></label>
+          </div>
+        </div>
+        <div class="border-2 border-ink bg-white p-5 md:p-6 shadow-hardsm">
+          <p class="font-head font-extrabold uppercase text-[15px] tracking-wide mb-4">Фундамент</p>
+          <div class="grid gap-3">
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="radio" name="fnd" value="0" data-l="Винтовые сваи" checked><span class="font-semibold text-[15px]">Винтовые сваи <span class="text-ink/60">· включено</span></span></label>
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="radio" name="fnd" value="2500" data-l="ЖБ сваи 15×30"><span class="font-semibold text-[15px]">Ж/б сваи 15×30 <span class="text-ink/60">· +2 500 ₽/м²</span></span></label>
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="radio" name="fnd" value="6000" data-l="Утеплённая плита"><span class="font-semibold text-[15px]">Утеплённая монолитная плита <span class="text-ink/60">· +6 000 ₽/м²</span></span></label>
+          </div>
+        </div>
+        <div class="border-2 border-ink bg-white p-5 md:p-6 shadow-hardsm">
+          <p class="font-head font-extrabold uppercase text-[15px] tracking-wide mb-4">Комплектация</p>
+          <div class="grid gap-3">
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="radio" name="comp" value="25000" data-l="Каркас (тёплый контур)"><span class="font-semibold text-[15px]">Каркас / тёплый контур <span class="text-ink/60">· 25 000 ₽/м²</span></span></label>
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="radio" name="comp" value="33000" data-l="Стандарт" checked><span class="font-semibold text-[15px]">Стандарт (фасад + кровля + окна) <span class="text-ink/60">· 33 000 ₽/м²</span></span></label>
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="radio" name="comp" value="42000" data-l="Под ключ с коммуникациями"><span class="font-semibold text-[15px]">Под ключ с коммуникациями <span class="text-ink/60">· 42 000 ₽/м²</span></span></label>
+          </div>
+        </div>
+        <div class="border-2 border-ink bg-white p-5 md:p-6 shadow-hardsm">
+          <p class="font-head font-extrabold uppercase text-[15px] tracking-wide mb-4">Дополнительно</p>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="checkbox" class="extra" value="120000" data-l="Терраса"><span class="font-semibold text-[15px]">Терраса</span></label>
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="checkbox" class="extra" value="90000" data-l="Печь/камин"><span class="font-semibold text-[15px]">Печь</span></label>
+            <label class="flex items-center gap-3 border-2 border-line p-3 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-paper"><input type="checkbox" class="extra" value="180000" data-l="Скважина + септик"><span class="font-semibold text-[15px]">Вода/септик</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-2 rv">
+        <div class="lg:sticky lg:top-28 border-2 border-ink bg-ink text-paper p-6 md:p-7 shadow-hard">
+          <p class="font-head font-bold uppercase text-[11px] tracking-[0.2em] text-wood">Ваша конфигурация</p>
+          <ul id="sumList" class="mt-4 space-y-2 text-[15px] font-semibold text-paper/90"></ul>
+          <div class="border-t-2 border-paper/20 mt-5 pt-5">
+            <p class="font-head font-bold uppercase text-[11px] tracking-[0.2em] text-paper/70">Предварительно</p>
+            <p class="font-serif font-black text-3xl md:text-4xl mt-1 break-words">от <span id="total">0</span> ₽</p>
+            <p class="text-xs text-paper/60 mt-2 leading-relaxed">Точная смета фиксируется в договоре и не меняется.</p>
+          </div>
+          <div class="grid gap-3 mt-6">
+            <button id="pdfBtn" class="btn-push flex items-center justify-center gap-2 bg-wood text-white px-5 py-3.5 font-head font-extrabold uppercase text-xs tracking-widest border-2 border-wood shadow-[4px_4px_0_0_#F7F6F2]"><svg class="w-4 h-4"><use href="#i-dl"/></svg>Скачать PDF</button>
+            <button id="copyBtn" class="btn-push flex items-center justify-center gap-2 bg-paper text-ink px-5 py-3.5 font-head font-extrabold uppercase text-xs tracking-widest border-2 border-paper shadow-[4px_4px_0_0_#B4652A]"><svg class="w-4 h-4"><use href="#i-copy"/></svg>Копировать расчёт</button>
+            <button id="vkBtn" class="flex items-center justify-center gap-2 px-5 py-3.5 font-head font-extrabold uppercase text-xs tracking-widest border-2 border-paper/40 hover:border-wood hover:text-wood transition-colors"><svg class="w-4 h-4"><use href="#i-vk"/></svg>Отправить в ВК</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 9. ГАЛЕРЕЯ ПРОЦЕССА ═══════════ -->
+<section class="py-16 md:py-20 bg-white border-y-2 border-ink">
+  <div class="max-w-7xl mx-auto px-3 md:px-4">
+    <h2 class="rv font-head font-black uppercase text-2xl md:text-4xl tracking-tight mb-3">Внутренняя кухня</h2>
+    <p class="rv text-ink/70 mb-8 md:mb-10 max-w-2xl leading-relaxed">Красивый фасад есть у всех. Мы показываем то, что обычно прячут: фундамент, крепёж и правильный пирог стены.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      <figure class="rv border-2 border-ink bg-paper shadow-hardsm"><img loading="lazy" decoding="async" src="https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/4894d16a7-a075-41fb-9e45-5eb9d63c4c044820.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80'" alt="Фундамент и нижняя обвязка каркасного дома" class="h-52 md:h-56 w-full object-cover border-b-2 border-ink"><figcaption class="p-4 font-head font-bold uppercase text-xs tracking-widest">Фундамент и обвязка</figcaption></figure>
+      <figure class="rv border-2 border-ink bg-paper shadow-hardsm"><img loading="lazy" decoding="async" src="https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/3894d16a7-a075-41fb-9e45-5eb9d63c4c043096.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80'" alt="Монтаж силового каркаса" class="h-52 md:h-56 w-full object-cover border-b-2 border-ink"><figcaption class="p-4 font-head font-bold uppercase text-xs tracking-widest">Силовой каркас · камерная сушка</figcaption></figure>
+      <figure class="rv border-2 border-ink bg-paper shadow-hardsm"><img loading="lazy" decoding="async" src="https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/0894d16a7-a075-41fb-9e45-5eb9d63c4c047351.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80'" alt="Стены каркасного дома с OSB" class="h-52 md:h-56 w-full object-cover border-b-2 border-ink"><figcaption class="p-4 font-head font-bold uppercase text-xs tracking-widest">Пирог стен · утепление 200 мм</figcaption></figure>
+      <figure class="rv border-2 border-ink bg-paper shadow-hardsm"><img loading="lazy" decoding="async" src="https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/2894d16a7-a075-41fb-9e45-5eb9d63c4c047687.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80'" alt="Монтаж фасада из планкена" class="h-52 md:h-56 w-full object-cover border-b-2 border-ink"><figcaption class="p-4 font-head font-bold uppercase text-xs tracking-widest">Фасад · скандинавская доска</figcaption></figure>
+      <figure class="rv border-2 border-ink bg-paper shadow-hardsm"><img loading="lazy" decoding="async" src="https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/5894d16a7-a075-41fb-9e45-5eb9d63c4c043790.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80'" alt="Схема закрытого контура каркасного дома" class="h-52 md:h-56 w-full object-cover border-b-2 border-ink"><figcaption class="p-4 font-head font-bold uppercase text-xs tracking-widest">Каждый узел — по проекту</figcaption></figure>
+      <figure class="rv border-2 border-ink bg-paper shadow-hardsm"><img loading="lazy" decoding="async" src="https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/1894d16a7-a075-41fb-9e45-5eb9d63c4c042565.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=80'" alt="Терраса сданного дома" class="h-52 md:h-56 w-full object-cover border-b-2 border-ink"><figcaption class="p-4 font-head font-bold uppercase text-xs tracking-widest">Сдача · терраса и благоустройство</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 10. ОТЗЫВЫ ═══════════ -->
+<section id="reviews" class="py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-3 md:px-4">
+    <h2 class="rv font-head font-black uppercase text-2xl md:text-4xl tracking-tight mb-8 md:mb-10">Отзывы с пруфами</h2>
+    <div class="grid md:grid-cols-3 gap-4 md:gap-6">
+      <article class="rv border-2 border-ink bg-white p-5 md:p-6 shadow-hardsm flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-4"><p class="font-head font-extrabold uppercase text-[15px]">Алексей</p><span class="inline-flex items-center gap-1 text-[10px] font-head font-bold uppercase tracking-widest bg-ink text-paper px-2 py-1 whitespace-nowrap"><svg class="w-3 h-3 text-wood"><use href="#i-check"/></svg>Верифицирован · ВК</span></div>
+        <p class="text-[15px] text-ink/80 leading-relaxed flex-1">«Поставили дом 6×12 за 20 рабочих дней, как и обещали. Фасад — скандинавская доска, крашенная в цехе. Зимой тепло, счета за отопление копеечные. Приезжайте в Соколье, покажу вживую.»</p>
+        <p class="text-xs text-ink/60 font-semibold mt-3 mb-4">д. Соколье, Кирилловский р-н · декабрь 2025</p>
+        <img loading="lazy" decoding="async" src="https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/5894d16a7-a075-41fb-9e45-5eb9d63c4c045345.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1570129477492-45c0038cc0200?auto=format&fit=crop&w=600&q=80'" alt="Дом Алексея, фото владельца" class="h-36 w-full object-cover border-2 border-ink">
+      </article>
+      <article class="rv border-2 border-ink bg-white p-5 md:p-6 shadow-hardsm flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-4"><p class="font-head font-extrabold uppercase text-[15px]">Ольга</p><span class="inline-flex items-center gap-1 text-[10px] font-head font-bold uppercase tracking-widest bg-ink text-paper px-2 py-1 whitespace-nowrap"><svg class="w-3 h-3 text-wood"><use href="#i-check"/></svg>Верифицирован · ВК</span></div>
+        <p class="text-[15px] text-ink/80 leading-relaxed flex-1">«Брали Scandi 65 в ипотеку под 6%. Михаил сам собрал документы для банка, одобрили с первого раза. Смета не изменилась ни на рубль — это главное, чего мы боялись.»</p>
+        <p class="text-xs text-ink/60 font-semibold mt-3 mb-4">Череповецкий р-н · март 2026</p>
+        <img loading="lazy" decoding="async" src="https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/6894d16a7-a075-41fb-9e45-5eb9d63c4c049752.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=80'" alt="Дом Ольги, фото владельца" class="h-36 w-full object-cover border-2 border-ink">
+      </article>
+      <article class="rv border-2 border-ink bg-white p-5 md:p-6 shadow-hardsm flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-4"><p class="font-head font-extrabold uppercase text-[15px]">Дмитрий</p><span class="inline-flex items-center gap-1 text-[10px] font-head font-bold uppercase tracking-widest bg-ink text-paper px-2 py-1 whitespace-nowrap"><svg class="w-3 h-3 text-wood"><use href="#i-check"/></svg>Верифицирован · ВК</span></div>
+        <p class="text-[15px] text-ink/80 leading-relaxed flex-1">«Строили зимой, переживал за каркас. Привезли сухую доску с их производства, снег на материал не попал. Фотоотчёт в ВК каждый вечер. Рекомендую бригаду.»</p>
+        <p class="text-xs text-ink/60 font-semibold mt-3 mb-4">Вологда · февраль 2026</p>
+        <img loading="lazy" decoding="async" src="https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/3894d16a7-a075-41fb-9e45-5eb9d63c4c043987.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80'" alt="Дом Дмитрия, фото владельца" class="h-36 w-full object-cover border-2 border-ink">
+      </article>
+    </div>
+    <p class="rv mt-8 text-center"><a href="https://vk.ru/spkd35" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-head font-bold uppercase text-xs tracking-widest text-woodd hover:text-wood">Читать все отзывы в группе ВК <svg class="w-4 h-4"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ═══════════ 11. КОНТАКТЫ ═══════════ -->
+<section id="contacts" class="py-16 md:py-20 bg-ink text-paper border-t-2 border-ink">
+  <div class="max-w-7xl mx-auto px-3 md:px-4 grid lg:grid-cols-2 gap-10 md:gap-12 items-center">
+    <div class="rv">
+      <h2 class="font-head font-black uppercase text-2xl sm:text-3xl md:text-5xl tracking-tight leading-tight">Приезжайте в офис — или пишите в ВК 24/7</h2>
+      <p class="text-paper/70 mt-5 max-w-lg leading-relaxed">Никаких форм «оставьте телефон». Напишите нам во ВКонтакте — ответит директор, а не робот.</p>
+      <div class="mt-8 space-y-4 text-[15px] md:text-base font-semibold">
+        <p class="flex items-start gap-3"><svg class="w-5 h-5 text-wood shrink-0 mt-0.5"><use href="#i-pin"/></svg>г. Череповец, Проспект Победы, 14, 3 этаж, каб. 32/7</p>
+        <p class="flex items-start gap-3"><svg class="w-5 h-5 text-wood shrink-0 mt-0.5"><use href="#i-phone"/></svg><a href="tel:+79963092500" class="hover:text-wood">+7 (996) 309-25-00</a> — Михаил Антонов, директор</p>
+        <p class="flex items-start gap-3"><svg class="w-5 h-5 text-wood shrink-0 mt-0.5"><use href="#i-mail"/></svg><a href="mailto:antonotch@yandex.ru" class="hover:text-wood break-all">antonotch@yandex.ru</a></p>
+        <p class="flex items-start gap-3"><svg class="w-5 h-5 text-wood shrink-0 mt-0.5"><use href="#i-clock"/></svg>Ежедневно до 18:00, ВК — круглосуточно</p>
+      </div>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <a href="https://vk.ru/spkd35" target="_blank" rel="noopener" class="btn-push inline-flex items-center justify-center gap-3 bg-wood text-white px-8 py-4 font-head font-extrabold uppercase text-sm tracking-widest border-2 border-wood shadow-[6px_6px_0_0_#F7F6F2]"><svg class="w-5 h-5"><use href="#i-vk"/></svg>Перейти в ВК</a>
+        <a href="https://www.avito.ru/brands/5316318a416507a491305c15532d22a4" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-4 font-head font-bold uppercase text-xs tracking-widest border-2 border-paper/40 hover:border-wood hover:text-wood transition-colors">Мы на Авито</a>
+      </div>
+    </div>
+    <div class="rv border-2 border-paper/30 p-8 md:p-10 text-center">
+      <svg viewBox="0 0 100 100" class="w-36 h-36 md:w-40 md:h-40 mx-auto">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#F7F6F2" stroke-width="4"/>
+        <path d="M26 55 L45 36 L64 55" fill="none" stroke="#F7F6F2" stroke-width="6"/>
+        <path d="M52 42 L60 34 L74 48" fill="none" stroke="#F7F6F2" stroke-width="6"/>
+        <rect x="41" y="47" width="8" height="8" fill="#B4652A"/>
+        <text x="50" y="80" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="26" fill="#F7F6F2">СПКД</text>
+      </svg>
+      <p class="font-head font-extrabold uppercase tracking-[0.2em] text-xs text-paper/70 mt-6">Строительство · Проектирование<br>Каркасных · Домов</p>
+      <p class="font-serif font-black text-2xl md:text-3xl mt-4 text-wood">Дом вместо квартиры?</p>
+      <p class="text-sm md:text-base text-paper/70 mt-2 leading-relaxed">Пришлём 3 планировки под ваш бюджет в течение дня.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-ink text-paper/60 border-t border-paper/20 py-6 pb-24 md:pb-6">
+  <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-[11px] font-head font-bold uppercase tracking-widest">
+    <p>© 2026 СК «СПКД» · Череповец</p>
+    <p>vk.ru/spkd35 · +7 996 309-25-00</p>
+  </div>
+</footer>
+
+<!-- Мобильная липкая панель -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 divide-x-2 divide-ink border-t-2 border-ink">
+  <a href="tel:+79963092500" class="bg-white py-4 flex items-center justify-center gap-2 font-head font-extrabold uppercase text-xs tracking-widest"><svg class="w-4 h-4"><use href="#i-phone"/></svg>Позвонить</a>
+  <a href="https://vk.ru/spkd35" target="_blank" rel="noopener" class="bg-ink text-paper py-4 flex items-center justify-center gap-2 font-head font-extrabold uppercase text-xs tracking-widest"><svg class="w-4 h-4 text-wood"><use href="#i-vk"/></svg>В ВК</a>
+</div>
+
+<div id="toast" class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-[60] bg-ink text-paper border-2 border-wood px-5 py-3 font-head font-bold uppercase text-xs tracking-widest opacity-0 pointer-events-none translate-y-3 whitespace-nowrap">Скопировано</div>
+
+<!-- ═══════════ PDF-ЛИСТ ═══════════ -->
+<div id="pdfSheet" style="position:fixed;left:-10000px;top:0;width:794px;background:#ffffff;color:#141713;font-family:Inter,sans-serif;padding:56px">
+  <div style="display:flex;align-items:center;gap:20px;border-bottom:4px solid #141713;padding-bottom:24px">
+    <svg viewBox="0 0 100 100" width="92" height="92"><circle cx="50" cy="50" r="46" fill="none" stroke="#141713" stroke-width="5"/><path d="M26 55 L45 36 L64 55" fill="none" stroke="#141713" stroke-width="7"/><path d="M52 42 L60 34 L74 48" fill="none" stroke="#141713" stroke-width="7"/><rect x="41" y="47" width="8" height="8" fill="#141713"/><text x="50" y="80" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="26" fill="#141713">СПКД</text></svg>
+    <div>
+      <p style="font-family:'Playfair Display',serif;font-weight:900;font-size:30px;margin:0">СПКД</p>
+      <p style="font-family:Montserrat,sans-serif;font-weight:800;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin:4px 0 0">Строительство · Проектирование · Каркасных домов</p>
+    </div>
+  </div>
+  <h1 style="font-family:Montserrat,sans-serif;font-weight:900;text-transform:uppercase;font-size:24px;margin:32px 0 4px">Расчёт стоимости дома</h1>
+  <p id="pdfDate" style="font-size:12px;color:#666;margin:0"></p>
+  <table style="width:100%;border-collapse:collapse;margin-top:24px;font-size:14px">
+    <tbody id="pdfRows"></tbody>
+  </table>
+  <div style="margin-top:28px;background:#141713;color:#F7F6F2;padding:22px 26px;display:flex;justify-content:space-between;align-items:center">
+    <span style="font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:2px">Предварительно</span>
+    <span id="pdfTotal" style="font-family:'Playfair Display',serif;font-weight:900;font-size:30px"></span>
+  </div>
+  <p style="font-size:11px;color:#666;margin-top:14px">Точная смета фиксируется в договоре и не изменяется в процессе строительства.</p>
+  <div style="margin-top:36px;border-top:2px solid #E4E1D8;padding-top:18px;display:flex;justify-content:space-between;font-size:12px;font-weight:600">
+    <span>г. Череповец, Проспект Победы, 14, каб. 32/7</span>
+    <span>+7 (996) 309-25-00 · vk.ru/spkd35</span>
+  </div>
+</div>
+
+<script>
+/* ═════════ ДАННЫЕ ═════════ */
+const Q = id => `https://image.qwenlm.ai/public_source/4c310a2c-e2a6-4738-9795-04962cc940c9/${id}.png`;
+const FB = { house:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1000&q=80',
+             int:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80' };
+const PROJECTS = [
+ {id:'s50',name:'Scandi 50',area:50,size:'6 × 8 м',beds:2,price:1790000,ext:Q('6894d16a7-a075-41fb-9e45-5eb9d63c4c049752'),int:Q('7894d16a7-a075-41fb-9e45-5eb9d63c4c048860'),
+  plan:{w:8,h:6,rooms:[[0,0,4.5,4,'Кухня-гостиная'],[4.5,0,3.5,4,'Спальня'],[0,4,2.5,2,'С/у'],[2.5,4,2,2,'Холл'],[4.5,4,3.5,2,'Спальня 2']]}},
+ {id:'s65',name:'Scandi 65',area:63,size:'7 × 9 м',beds:2,price:2290000,ext:Q('6894d16a7-a075-41fb-9e45-5eb9d63c4c049503'),int:Q('0894d16a7-a075-41fb-9e45-5eb9d63c4c046852'),
+  plan:{w:9,h:7,rooms:[[0,0,5,4.5,'Кухня-гостиная'],[5,0,4,3.5,'Спальня'],[5,3.5,4,3.5,'Спальня 2'],[0,4.5,2.5,2.5,'С/у'],[2.5,4.5,2.5,2.5,'Холл']]}},
+ {id:'s77',name:'Scandi 77',area:77,size:'7.7 × 10 м',beds:2,price:2690000,ext:Q('5894d16a7-a075-41fb-9e45-5eb9d63c4c045345'),int:Q('1894d16a7-a075-41fb-9e45-5eb9d63c4c044317'),
+  plan:{w:10,h:7.7,rooms:[[0,0,5.5,4.7,'Кухня-гостиная'],[5.5,0,4.5,3.8,'Спальня'],[5.5,3.8,4.5,3.9,'Спальня 2'],[0,4.7,3,3,'С/у'],[3,4.7,2.5,3,'Холл']]}},
+ {id:'s96',name:'Scandi 96',area:96,size:'8.7 × 11 м',beds:2,price:3350000,ext:Q('3894d16a7-a075-41fb-9e45-5eb9d63c4c043987'),int:Q('6894d16a7-a075-41fb-9e45-5eb9d63c4c041453'),
+  plan:{w:11,h:8.7,rooms:[[0,0,6.5,5,'Кухня-гостиная'],[6.5,0,4.5,4,'Спальня'],[6.5,4,4.5,4.7,'Спальня 2'],[0,5,3,3.7,'С/у'],[3,5,3.5,3.7,'Холл']]}},
+ {id:'s103',name:'Scandi 103',area:103,size:'9 × 11.5 м',beds:3,price:3590000,ext:Q('1894d16a7-a075-41fb-9e45-5eb9d63c4c043959'),int:Q('5894d16a7-a075-41fb-9e45-5eb9d63c4c041420'),
+  plan:{w:11.5,h:9,rooms:[[0,0,6.5,5.2,'Кухня-гостиная'],[6.5,0,5,4.4,'Мастер-спальня'],[6.5,4.4,5,4.6,'Спальня 2'],[0,5.2,3,3.8,'С/у'],[3,5.2,3.5,3.8,'Холл']]}},
+ {id:'s137',name:'Scandi 137',area:137,size:'10 × 13 м',beds:3,price:4790000,ext:Q('0894d16a7-a075-41fb-9e45-5eb9d63c4c042091'),int:Q('4894d16a7-a075-41fb-9e45-5eb9d63c4c048449'),
+  plan:{w:13,h:10,terrace:[13,3.5,3,2.4],rooms:[[0,0,7,5.5,'Кухня-гостиная'],[7,0,6,5,'Мастер-спальня'],[7,5,6,5,'Спальня 2'],[0,5.5,3.5,4.5,'С/у'],[3.5,5.5,3.5,4.5,'Холл']]}}
+];
+const fmt = n => n.toLocaleString('ru-RU');
+const $ = s => document.querySelector(s);
+
+/* ═════════ КАТАЛОГ ═════════ */
+$('#cards').innerHTML = PROJECTS.map(p=>`
+ <article class="rv on border-2 border-ink bg-paper shadow-hardsm btn-push flex flex-col">
+   <button class="open-m text-left" data-id="${p.id}" aria-label="Открыть проект ${p.name}">
+     <img loading="lazy" decoding="async" src="${p.ext}" onerror="this.onerror=null;this.src='${FB.house}'" alt="${p.name} — фасад" class="h-52 md:h-56 w-full object-cover border-b-2 border-ink">
+   </button>
+   <div class="p-5 flex flex-col flex-1">
+     <div class="flex items-baseline justify-between gap-2 flex-wrap">
+       <h3 class="font-head font-black uppercase text-lg tracking-tight">${p.name}</h3>
+       <span class="font-serif font-black text-woodd whitespace-nowrap">от ${(p.price/1000000).toLocaleString('ru-RU',{minimumFractionDigits:2})} млн ₽</span>
+     </div>
+     <p class="text-sm text-ink/70 font-semibold mt-1 mb-4">${p.area} м² · ${p.size} · ${p.beds} спальни</p>
+     <div class="mt-auto grid grid-cols-2 gap-3">
+       <button class="open-m bg-ink text-paper px-4 py-3 font-head font-extrabold uppercase text-[11px] tracking-widest border-2 border-ink" data-id="${p.id}">Проект</button>
+       <button class="to-calc bg-white px-4 py-3 font-head font-extrabold uppercase text-[11px] tracking-widest border-2 border-ink" data-area="${p.area}">Расчёт</button>
+     </div>
+   </div>
+ </article>`).join('');
+
+/* ═════════ МОДАЛКА ═════════ */
+let curP = PROJECTS[0];
+function planSVG(p){
+  const S=34, pad=10, t=p.plan.terrace;
+  const W=(p.plan.w+(t?t[2]:0))*S+pad*2, H=p.plan.h*S+pad*2;
+  let r=`<svg viewBox="0 0 ${W} ${H}" class="w-full" style="font-family:Inter,sans-serif">`;
+  r+=`<rect x="${pad}" y="${pad}" width="${p.plan.w*S}" height="${p.plan.h*S}" fill="#fff" stroke="#141713" stroke-width="3"/>`;
+  for(const [x,y,w,h,n] of p.plan.rooms){
+    r+=`<rect x="${pad+x*S}" y="${pad+y*S}" width="${w*S}" height="${h*S}" fill="none" stroke="#141713" stroke-width="1.2"/>`;
+    const a=Math.round(w*h*10)/10;
+    if(w*h>=6) r+=`<text x="${pad+(x+w/2)*S}" y="${pad+(y+h/2)*S-3}" text-anchor="middle" font-size="9" font-weight="700" fill="#141713">${n}</text>
+                   <text x="${pad+(x+w/2)*S}" y="${pad+(y+h/2)*S+9}" text-anchor="middle" font-size="8" fill="#8A4B1F" font-weight="700">${a} м²</text>`;
+    else r+=`<text x="${pad+(x+w/2)*S}" y="${pad+(y+h/2)*S+3}" text-anchor="middle" font-size="8" font-weight="700" fill="#141713">${n}</text>`;
+  }
+  if(t) r+=`<rect x="${pad+t[0]*S}" y="${pad+t[1]*S}" width="${t[2]*S}" height="${t[3]*S}" fill="none" stroke="#B4652A" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="${pad+(t[0]+t[2]/2)*S}" y="${pad+(t[1]+t[3]/2)*S+3}" text-anchor="middle" font-size="8" font-weight="700" fill="#B4652A">Терраса</text>`;
+  return r+`</svg>`;
+}
+function openModal(id){
+  curP = PROJECTS.find(p=>p.id===id);
+  $('#mTitle').textContent = curP.name;
+  $('#mMeta').textContent = `${curP.area} м² · ${curP.size} · ${curP.beds} спальни · одноэтажный`;
+  $('#mPrice').innerHTML = `от ${fmt(curP.price)} ₽`;
+  $('#mPlan').innerHTML = planSVG(curP);
+  setTab('ext');
+  $('#modal').classList.remove('hidden'); document.body.classList.add('no-scroll');
+}
+function setTab(t){
+  const img=$('#mImg');
+  img.src = t==='ext'?curP.ext:curP.int;
+  img.onerror = ()=>{ img.onerror=null; img.src = t==='ext'?FB.house:FB.int; };
+  $('#tabExt').className = `flex-1 py-2.5 font-head font-bold uppercase text-xs tracking-widest ${t==='ext'?'bg-ink text-paper':'bg-white'}`;
+  $('#tabInt').className = `flex-1 py-2.5 font-head font-bold uppercase text-xs tracking-widest ${t==='int'?'bg-ink text-paper':'bg-white'}`;
+}
+$('#tabExt').onclick=()=>setTab('ext'); $('#tabInt').onclick=()=>setTab('int');
+const closeModal=()=>{ $('#modal').classList.add('hidden'); document.body.classList.remove('no-scroll'); };
+$('#mclose').onclick=closeModal; $('#mback').onclick=closeModal;
+document.addEventListener('click',e=>{
+  const o=e.target.closest('.open-m'); if(o){openModal(o.dataset.id);return;}
+  const c=e.target.closest('.to-calc'); if(c){ $('#area').value=c.dataset.area; calc(); document.getElementById('calc').scrollIntoView({behavior:'smooth'}); }
+  const m=e.target.closest('.m-calc'); if(m){ $('#area').value=curP.area; calc(); closeModal(); document.getElementById('calc').scrollIntoView({behavior:'smooth'}); }
+});
+
+/* ═════════ КАЛЬКУЛЯТОР ═════════ */
+function cfg(){
+  const area=+$('#area').value;
+  const floors=+document.querySelector('input[name=floors]:checked').value;
+  const fnd=document.querySelector('input[name=fnd]:checked');
+  const comp=document.querySelector('input[name=comp]:checked');
+  const extras=[...document.querySelectorAll('.extra:checked')];
+  const total=Math.round((area*((+comp.value)+(+fnd.value))*floors + extras.reduce((s,e)=>s+ +e.value,0))/10000)*10000;
+  return {area,floors,fndL:fnd.dataset.l,compL:comp.dataset.l,extrasL:extras.map(e=>e.dataset.l),total};
+}
+function calc(){
+  const c=cfg();
+  $('#areaVal').textContent=c.area;
+  $('#total').textContent=fmt(c.total);
+  $('#sumList').innerHTML=`
+    <li class="flex justify-between gap-3"><span>Площадь</span><span class="text-wood whitespace-nowrap">${c.area} м²</span></li>
+    <li class="flex justify-between gap-3"><span>Этажность</span><span class="text-right">${c.floors===1?'1 этаж':'мансарда / 2'}</span></li>
+    <li class="flex justify-between gap-3"><span>Фундамент</span><span class="text-right">${c.fndL}</span></li>
+    <li class="flex justify-between gap-3"><span>Комплектация</span><span class="text-right">${c.compL}</span></li>
+    ${c.extrasL.length?`<li class="flex justify-between gap-3"><span>Допы</span><span class="text-right">${c.extrasL.join(', ')}</span></li>`:''}`;
+}
+function configText(){
+  const c=cfg();
+  return `Здравствуйте! Собрал(а) конфигурацию дома на сайте СПКД:\n— Площадь: ${c.area} м²\n— Этажность: ${c.floors===1?'один этаж':'мансарда / 2 этажа'}\n— Фундамент: ${c.fndL}\n— Комплектация: ${c.compL}\n${c.extrasL.length?`— Дополнительно: ${c.extrasL.join(', ')}\n`:''}— Предварительный бюджет: от ${fmt(c.total)} ₽\nПрошу подтвердить точную смету. vk.ru/spkd35`;
+}
+document.querySelectorAll('#calc input').forEach(i=>i.addEventListener('input',calc));
+calc();
+
+/* ═════════ TOAST / COPY / VK / PDF ═════════ */
+function toast(t){ const el=$('#toast'); el.textContent=t; el.style.opacity=1; el.style.transform='translate(-50%,0)'; setTimeout(()=>{el.style.opacity=0; el.style.transform='translate(-50%,12px)'},2200); }
+async function copyCfg(){ try{ await navigator.clipboard.writeText(configText()); toast('Расчёт скопирован'); }catch{ toast('Не удалось скопировать'); } }
+$('#copyBtn').onclick=copyCfg;
+$('#vkBtn').onclick=async()=>{ await copyCfg(); toast('Вставьте расчёт в сообщение ВК'); window.open('https://vk.ru/spkd35','_blank'); };
+$('#pdfBtn').onclick=async()=>{
+  toast('Готовим PDF…');
+  const c=cfg();
+  $('#pdfDate').textContent='Дата расчёта: '+new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+  $('#pdfRows').innerHTML=[
+    ['Площадь дома', c.area+' м²'],['Этажность', c.floors===1?'Один этаж':'Мансарда / 2 этажа'],
+    ['Фундамент', c.fndL],['Комплектация', c.compL],
+    ['Дополнительно', c.extrasL.length?c.extrasL.join(', '):'—']
+  ].map(([k,v])=>`<tr><td style="border:2px solid #141713;padding:10px 14px;font-weight:700;font-family:Montserrat,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px">${k}</td><td style="border:2px solid #141713;padding:10px 14px;font-weight:600">${v}</td></tr>`).join('');
+  $('#pdfTotal').textContent='от '+fmt(c.total)+' ₽';
+  const canvas=await html2canvas($('#pdfSheet'),{scale:2,backgroundColor:'#ffffff'});
+  const {jsPDF}=window.jspdf; const pdf=new jsPDF('p','mm','a4');
+  const h=canvas.height*210/canvas.width;
+  pdf.addImage(canvas.toDataURL('image/jpeg',0.95),'JPEG',0,0,210,h);
+  pdf.save('SPKD_raschet_'+c.area+'m2.pdf');
+  toast('PDF сохранён');
+};
+
+/* ═════════ FAQ-АККОРДЕОН (закрыто по умолчанию) ═════════ */
+document.querySelectorAll('.faq').forEach(f=>{
+  const btn=f.querySelector('.faq-q'), a=f.querySelector('.faq-a');
+  btn.addEventListener('click',()=>{
+    const wasOpen=f.classList.contains('open');
+    document.querySelectorAll('.faq.open').forEach(o=>{
+      o.classList.remove('open');
+      o.querySelector('.faq-a').style.height='0px';
+      o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!wasOpen){
+      f.classList.add('open');
+      a.style.height=a.scrollHeight+'px';
+      btn.setAttribute('aria-expanded','true');
+    }
+  });
+});
+window.addEventListener('resize',()=>{
+  document.querySelectorAll('.faq.open .faq-a').forEach(a=>a.style.height=a.scrollHeight+'px');
+});
+
+/* ═════════ СЛУЖЕБНОЕ ═════════ */
+$('#burger').onclick=()=>$('#mnav').classList.toggle('hidden');
+document.querySelectorAll('.mnav-l').forEach(a=>a.onclick=()=>$('#mnav').classList.add('hidden'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+window.addEventListener('scroll',()=>{ $('#hdr').classList.toggle('shadow-hard',scrollY>10); },{passive:true});
+</script>
+</body>
+</html>
